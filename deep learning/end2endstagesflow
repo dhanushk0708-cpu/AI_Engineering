@@ -1,0 +1,223 @@
+Absolutely. Before moving to NLP, let's create a complete flowchart of our **Customer Purchase Prediction using PyTorch** project.
+
+This will connect every concept from Day 3, from raw customer data to the final prediction. Save this as your Day 3 revision reference.
+
+# **Complete PyTorch Deep Learning Project — Flowchart**
+
+
+
+Complete project architecture
+
+Day 3 revision
+
+
+
+## **1. End-to-end flowchart**
+
+\#chatgpt-mermaid-\_r_2oh\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_2oh\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_2oh\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_2oh\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_2oh\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2oh\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_2oh\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_2oh\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_2oh\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_2oh\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_2oh\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_2oh\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2oh\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2oh\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_2oh\_ p{margin:0;}#chatgpt-mermaid-\_r_2oh\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2oh\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2oh\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2oh\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_2oh\_ .label text,#chatgpt-mermaid-\_r_2oh\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2oh\_ .node rect,#chatgpt-mermaid-\_r_2oh\_ .node circle,#chatgpt-mermaid-\_r_2oh\_ .node ellipse,#chatgpt-mermaid-\_r_2oh\_ .node polygon,#chatgpt-mermaid-\_r_2oh\_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-\_r_2oh\_ .rough-node .label text,#chatgpt-mermaid-\_r_2oh\_ .node .label text,#chatgpt-mermaid-\_r_2oh\_ .image-shape .label,#chatgpt-mermaid-\_r_2oh\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_2oh\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_2oh\_ .rough-node .label,#chatgpt-mermaid-\_r_2oh\_ .node .label,#chatgpt-mermaid-\_r_2oh\_ .image-shape .label,#chatgpt-mermaid-\_r_2oh\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_2oh\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_2oh\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2oh\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2oh\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_2oh\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_2oh\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_2oh\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2oh\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2oh\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_2oh\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_2oh\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2oh\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2oh\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_2oh\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2oh\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_2oh\_ .icon-shape,#chatgpt-mermaid-\_r_2oh\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_2oh\_ .icon-shape p,#chatgpt-mermaid-\_r_2oh\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_2oh\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_2oh\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2oh\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_2oh\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_2oh\_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_2oh\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_2oh\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_2oh\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_2oh\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2oh\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_2oh\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_2oh\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_2oh\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2oh\_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-\_r_2oh\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_2oh\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2oh\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_2oh\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_2oh\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2oh\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_2oh\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2oh\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_2oh\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_2oh\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_2oh\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_2oh\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_2oh\_ .node rect,#chatgpt-mermaid-\_r_2oh\_ .node circle,#chatgpt-mermaid-\_r_2oh\_ .node ellipse,#chatgpt-mermaid-\_r_2oh\_ .node polygon,#chatgpt-mermaid-\_r_2oh\_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_2oh\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_2oh\_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_2oh\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_2oh\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2oh\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}START: Customer PurchasePredictionDefine ProblemCollect Customer DatasetIdentify Features and LabelsX: Customer Featuresy: Purchase LabelsConvert Data into PyTorchTensorsCreate TensorDataset(X, y)Split DatasetTraining Dataset: 80%Testing Dataset: 20%Training DataLoaderTesting DataLoaderBuild ANN using nn.ModuleInput Layer: 3 FeaturesHidden Layer: 8 NeuronsReLU ActivationOutput Layer: 1 NeuronInitialize Loss FunctionBCEWithLogitsLossInitialize Adam OptimizerSTART TRAININGSet model.train()Get Training Batchoptimizer.zero_grad()Forward PropagationCalculate LossBackpropagation:loss.backward()Calculate Gradientsoptimizer.step()More batches?More epochs?Training CompletedModel Evaluationmodel.eval()torch.no_grad()Get Testing BatchForward PropagationApply SigmoidThreshold at 0.5Compare Predictions withActual LabelsCalculate Test AccuracyNew Customer InputPass Input to Trained ModelGenerate LogitApply SigmoidPurchase ProbabilityFinal Prediction: 0 or 1ENDYesNoYesNo
+
+## **2. Detailed explanation of every stage**
+
+### **Stage 1 — Problem definition and dataset**
+
+Data foundation
+
+We want to predict whether a customer will purchase a product.
+
+Our input:
+
+| Feature | Meaning                     |
+| ------- | --------------------------- |
+| X1      | Time spent viewing products |
+| X2      | Previous purchases          |
+| X3      | Number of products viewed   |
+
+Our target:
+
+- 0 = Not purchased.
+- 1 = Purchased.
+
+```
+X = torch.tensor([...])y = torch.tensor([...])
+```
+
+**Concepts:** Dataset, features, labels, tensors, dimensions, data types.
+
+### **Stage 2 — Data preparation**
+
+\#chatgpt-mermaid-\_r_2ou\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_2ou\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_2ou\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_2ou\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_2ou\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ou\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_2ou\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_2ou\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_2ou\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_2ou\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_2ou\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_2ou\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2ou\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2ou\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_2ou\_ p{margin:0;}#chatgpt-mermaid-\_r_2ou\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ou\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ou\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ou\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_2ou\_ .label text,#chatgpt-mermaid-\_r_2ou\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ou\_ .node rect,#chatgpt-mermaid-\_r_2ou\_ .node circle,#chatgpt-mermaid-\_r_2ou\_ .node ellipse,#chatgpt-mermaid-\_r_2ou\_ .node polygon,#chatgpt-mermaid-\_r_2ou\_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-\_r_2ou\_ .rough-node .label text,#chatgpt-mermaid-\_r_2ou\_ .node .label text,#chatgpt-mermaid-\_r_2ou\_ .image-shape .label,#chatgpt-mermaid-\_r_2ou\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_2ou\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_2ou\_ .rough-node .label,#chatgpt-mermaid-\_r_2ou\_ .node .label,#chatgpt-mermaid-\_r_2ou\_ .image-shape .label,#chatgpt-mermaid-\_r_2ou\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_2ou\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_2ou\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2ou\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2ou\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_2ou\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_2ou\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_2ou\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2ou\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2ou\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_2ou\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_2ou\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ou\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ou\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_2ou\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ou\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_2ou\_ .icon-shape,#chatgpt-mermaid-\_r_2ou\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_2ou\_ .icon-shape p,#chatgpt-mermaid-\_r_2ou\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_2ou\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_2ou\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2ou\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_2ou\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_2ou\_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_2ou\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_2ou\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_2ou\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_2ou\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2ou\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_2ou\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_2ou\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_2ou\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2ou\_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-\_r_2ou\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_2ou\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2ou\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_2ou\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_2ou\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2ou\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_2ou\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2ou\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_2ou\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_2ou\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_2ou\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_2ou\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_2ou\_ .node rect,#chatgpt-mermaid-\_r_2ou\_ .node circle,#chatgpt-mermaid-\_r_2ou\_ .node ellipse,#chatgpt-mermaid-\_r_2ou\_ .node polygon,#chatgpt-mermaid-\_r_2ou\_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_2ou\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_2ou\_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_2ou\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_2ou\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2ou\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Customer Features X andLabels yTensorDataset(X, y)random_split()Training: 8 recordsTesting: 2 recordsDataLoaderDataLoaderBatch Size: 4Batch Size: 2
+
+Important concepts:
+
+- `TensorDataset`: Combines features and labels.
+- `random_split`: Divides the dataset.
+- `DataLoader`: Provides data in batches.
+- `batch_size`: Controls how many samples are processed together.
+- `shuffle`: Randomizes training sample order.
+
+### **Stage 3 — Neural network architecture**
+
+ANN
+
+## **41 trainable parameters**
+
+Your implemented architecture
+
+**Input layer**
+
+3 customer features
+
+**Hidden layer**
+
+8 neurons
+
+`nn.Linear(3, 8)`
+
+**ReLU activation**
+
+`nn.ReLU()`
+
+**Output layer**
+
+1 neuron
+
+`nn.Linear(8, 1)`
+
+**Raw output (logit)**
+
+Converted into probability during inference
+
+| Layer           | Weights | Biases | Total  |
+| --------------- | ------- | ------ | ------ |
+| Input → Hidden  | 24      | 8      | 32     |
+| Hidden → Output | 8       | 1      | 9      |
+| **Total**       | **32**  | **9**  | **41** |
+
+Important concepts:
+
+- `nn.Module`: Base class for PyTorch models.
+- `nn.Linear`: Fully connected layer.
+- Weights: Determine input contribution.
+- Bias: Adds a learnable offset.
+- ReLU: Introduces non-linearity.
+- `forward()`: Defines the flow of inputs through the network.
+
+### **Stage 4 — Model training**
+
+This is the most important part of the project.
+
+\#chatgpt-mermaid-\_r_2pf\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_2pf\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_2pf\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_2pf\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_2pf\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2pf\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_2pf\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_2pf\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_2pf\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_2pf\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_2pf\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_2pf\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2pf\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2pf\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_2pf\_ p{margin:0;}#chatgpt-mermaid-\_r_2pf\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2pf\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2pf\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2pf\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_2pf\_ .label text,#chatgpt-mermaid-\_r_2pf\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2pf\_ .node rect,#chatgpt-mermaid-\_r_2pf\_ .node circle,#chatgpt-mermaid-\_r_2pf\_ .node ellipse,#chatgpt-mermaid-\_r_2pf\_ .node polygon,#chatgpt-mermaid-\_r_2pf\_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-\_r_2pf\_ .rough-node .label text,#chatgpt-mermaid-\_r_2pf\_ .node .label text,#chatgpt-mermaid-\_r_2pf\_ .image-shape .label,#chatgpt-mermaid-\_r_2pf\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_2pf\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_2pf\_ .rough-node .label,#chatgpt-mermaid-\_r_2pf\_ .node .label,#chatgpt-mermaid-\_r_2pf\_ .image-shape .label,#chatgpt-mermaid-\_r_2pf\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_2pf\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_2pf\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2pf\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2pf\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_2pf\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_2pf\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_2pf\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2pf\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2pf\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_2pf\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_2pf\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2pf\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2pf\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_2pf\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2pf\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_2pf\_ .icon-shape,#chatgpt-mermaid-\_r_2pf\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_2pf\_ .icon-shape p,#chatgpt-mermaid-\_r_2pf\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_2pf\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_2pf\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2pf\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_2pf\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_2pf\_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_2pf\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_2pf\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_2pf\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_2pf\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2pf\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_2pf\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_2pf\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_2pf\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2pf\_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-\_r_2pf\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_2pf\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2pf\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_2pf\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_2pf\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2pf\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_2pf\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2pf\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_2pf\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_2pf\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_2pf\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_2pf\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_2pf\_ .node rect,#chatgpt-mermaid-\_r_2pf\_ .node circle,#chatgpt-mermaid-\_r_2pf\_ .node ellipse,#chatgpt-mermaid-\_r_2pf\_ .node polygon,#chatgpt-mermaid-\_r_2pf\_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_2pf\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_2pf\_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_2pf\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_2pf\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2pf\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Training Data Batchoptimizer.zero_grad()Forward PropagationModel PredictionsLoss FunctionCalculate Prediction Errorloss.backward()BackpropagationCalculate Gradientsoptimizer.step()Update Weights and BiasesMore batches?Complete One EpochMore Epochs?Training FinishedYesNoYesNo
+
+**Five critical lines:**
+
+```
+optimizer.zero_grad()predictions = model(features)loss = criterion(predictions, labels)loss.backward()optimizer.step()
+```
+
+| Operation         | Meaning                   |
+| ----------------- | ------------------------- |
+| `zero_grad()`     | Clears previous gradients |
+| `model(features)` | Forward propagation       |
+| `criterion()`     | Calculates loss           |
+| `backward()`      | Calculates gradients      |
+| `step()`          | Updates parameters        |
+
+**Additional training concepts:**
+
+- Loss function: `BCEWithLogitsLoss`.
+- Optimizer: Adam.
+- Learning rate: `0.01`.
+- Epochs: `100`.
+- Batch size: `4`.
+- Two batches per epoch.
+- Total optimizer updates: `200`.
+
+### **Stage 5 — Model evaluation**
+
+\#chatgpt-mermaid-\_r_2ps\_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(13, 13, 13);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_2ps\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_2ps\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_2ps\_ .error-icon{fill:rgb(243, 243, 243);}#chatgpt-mermaid-\_r_2ps\_ .error-text{fill:rgb(13, 13, 13);stroke:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ps\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_2ps\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_2ps\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_2ps\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_2ps\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_2ps\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_2ps\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2ps\_ .marker.cross{stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2ps\_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-\_r_2ps\_ p{margin:0;}#chatgpt-mermaid-\_r_2ps\_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ps\_ .cluster-label text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ps\_ .cluster-label span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ps\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_2ps\_ .label text,#chatgpt-mermaid-\_r_2ps\_ span{fill:rgb(13, 13, 13);color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ps\_ .node rect,#chatgpt-mermaid-\_r_2ps\_ .node circle,#chatgpt-mermaid-\_r_2ps\_ .node ellipse,#chatgpt-mermaid-\_r_2ps\_ .node polygon,#chatgpt-mermaid-\_r_2ps\_ .node path{fill:rgb(222, 234, 251);stroke:rgb(83, 154, 248);stroke-width:1px;}#chatgpt-mermaid-\_r_2ps\_ .rough-node .label text,#chatgpt-mermaid-\_r_2ps\_ .node .label text,#chatgpt-mermaid-\_r_2ps\_ .image-shape .label,#chatgpt-mermaid-\_r_2ps\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_2ps\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_2ps\_ .rough-node .label,#chatgpt-mermaid-\_r_2ps\_ .node .label,#chatgpt-mermaid-\_r_2ps\_ .image-shape .label,#chatgpt-mermaid-\_r_2ps\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_2ps\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_2ps\_ .root .anchor path{fill:rgb(143, 143, 143)!important;stroke-width:0;stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2ps\_ .arrowheadPath{fill:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2ps\_ .edgePath .path{stroke:rgb(143, 143, 143);stroke-width:1px;}#chatgpt-mermaid-\_r_2ps\_ .flowchart-link{stroke:rgb(143, 143, 143);fill:none;}#chatgpt-mermaid-\_r_2ps\_ .edgeLabel{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_2ps\_ .edgeLabel p{background-color:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2ps\_ .edgeLabel rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2ps\_ .labelBkg{background-color:rgba(252, 252, 252, 0.5);}#chatgpt-mermaid-\_r_2ps\_ .cluster rect{fill:rgb(243, 243, 243);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_2ps\_ .cluster text{fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ps\_ .cluster span{color:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ps\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(243, 243, 243);border:1px solid rgba(0, 0, 0, 0.1);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_2ps\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(13, 13, 13);}#chatgpt-mermaid-\_r_2ps\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_2ps\_ .icon-shape,#chatgpt-mermaid-\_r_2ps\_ .image-shape{background-color:rgb(252, 252, 252);text-align:center;}#chatgpt-mermaid-\_r_2ps\_ .icon-shape p,#chatgpt-mermaid-\_r_2ps\_ .image-shape p{background-color:rgb(252, 252, 252);padding:2px;}#chatgpt-mermaid-\_r_2ps\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_2ps\_ .image-shape .label rect{opacity:0.5;background-color:rgb(252, 252, 252);fill:rgb(252, 252, 252);}#chatgpt-mermaid-\_r_2ps\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_2ps\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_2ps\_ .node .neo-node{stroke:rgb(83, 154, 248);}#chatgpt-mermaid-\_r_2ps\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_2ps\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_2ps\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_2ps\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2ps\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_2ps\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_2ps\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_2ps\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2ps\_ [data-look="neo"].node .neo-line path{stroke:rgb(83, 154, 248);filter:none;}#chatgpt-mermaid-\_r_2ps\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_2ps\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2ps\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_2ps\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_2ps\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2ps\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_2ps\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_2ps\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_2ps\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(0, 79, 153);}#chatgpt-mermaid-\_r_2ps\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_2ps\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_2ps\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-width:1px;}#chatgpt-mermaid-\_r_2ps\_ .node rect,#chatgpt-mermaid-\_r_2ps\_ .node circle,#chatgpt-mermaid-\_r_2ps\_ .node ellipse,#chatgpt-mermaid-\_r_2ps\_ .node polygon,#chatgpt-mermaid-\_r_2ps\_ .node path{fill:rgb(229, 243, 255);stroke:rgba(0, 0, 0, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_2ps\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_2ps\_ .mermaid-decision .label-container{fill:rgb(245, 250, 255);stroke:rgb(206, 219, 229);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_2ps\_ .edgePaths .flowchart-link{stroke:rgb(143, 143, 143);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_2ps\_ .marker{fill:rgb(143, 143, 143);stroke:rgb(143, 143, 143);}#chatgpt-mermaid-\_r_2ps\_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}Trained Modelmodel.eval()torch.no_grad()Testing DataForward PropagationRaw LogitsSigmoidProbabilityThreshold: 0.5Predicted ClassCompare Actual and PredictedCalculate Accuracy
+
+Important concepts:
+
+- `model.eval()`: Evaluation mode.
+- `torch.no_grad()`: Disables gradient tracking.
+- Sigmoid: Converts logits into probabilities.
+- Threshold: Converts probabilities into classes.
+- Accuracy: Measures the proportion of correct predictions.
+
+### **Stage 6 — Inference**
+
+Inference means using an already-trained model to make predictions on new data.
+
+```
+new_customer = torch.tensor([[8.0, 3.0, 7.0]])model.eval()with torch.no_grad():    logits = model(new_customer)    probability = torch.sigmoid(logits)    prediction = (probability >= 0.5).int()
+```
+
+**Inference pipeline**
+
+New customer input
+
+**[8, 3, 7]**
+
+Model output
+
+**Logit**
+
+Sigmoid output
+
+**0.9766**
+
+Predicted class
+
+1 — Purchase
+
+## **3. Complete concept revision map**
+
+Use this as your Day 3 revision checklist.
+
+| Category        | Concepts                                    |
+| --------------- | ------------------------------------------- |
+| Deep Learning   | ML vs DL, neural networks                   |
+| Neural Networks | Neurons, layers, weights, bias              |
+| Activations     | ReLU, Sigmoid, Softmax                      |
+| Learning        | Forward propagation, loss, backpropagation  |
+| Optimization    | Gradient descent, learning rate, SGD, Adam  |
+| Architectures   | ANN, CNN, RNN, LSTM, Transformers           |
+| PyTorch         | Tensors, `nn.Module`, `nn.Linear`, Autograd |
+| Data            | Dataset, features, labels, batches, epochs  |
+| Training        | Loss, gradients, optimizers, training loop  |
+| Evaluation      | Test data, accuracy, inference              |
+
+## **4. Important distinctions to remember**
+
+| Don't confuse                       | Correct understanding                                            |
+| ----------------------------------- | ---------------------------------------------------------------- |
+| Backpropagation vs optimizer        | Backprop calculates gradients; optimizer updates parameters      |
+| Logit vs probability                | Logit is raw output; sigmoid converts it into probability        |
+| Epoch vs batch                      | Epoch is one complete training pass; batch is a group of samples |
+| Training vs inference               | Training learns parameters; inference uses learned parameters    |
+| `model.train()` vs `model.eval()`   | They set different model modes                                   |
+| `torch.no_grad()` vs `model.eval()` | One disables gradient tracking; the other changes model mode     |
+| Training accuracy vs test accuracy  | Test performance measures generalization to held-out data        |
+
+## **5. What you should remember for AI Engineer interviews**
+
+You do not need to become a Deep Learning researcher for your target roles.
+
+You should be able to:
+
+1. Explain how a neural network works.
+2. Understand the relationship between weights, biases and neurons.
+3. Explain forward propagation and backpropagation.
+4. Explain loss functions and optimizers.
+5. Build a basic neural network in PyTorch.
+6. Implement a training loop independently.
+7. Evaluate a trained model.
+8. Explain CNN, RNN, LSTM and Transformer differences.
+9. Debug basic tensor shape and training issues.
+10. Explain your own project confidently.
+
+**One final distinction:** This project teaches you the neural-network training workflow. It is not yet a production-ready customer prediction system; we used a tiny synthetic dataset to understand the mechanics.
+
+
+You have now connected the essential Deep Learning concepts into one working PyTorch application.
+
