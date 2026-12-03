@@ -1,0 +1,442 @@
+
+
+# FASTAPI — COMPLETE BACKEND ARCHITECTURE FLOWCHART
+
+## 1. Complete application architecture
+
+```text
+                         ┌──────────────────────┐
+                         │      USER / CLIENT   │
+                         │  React / Next.js     │
+                         └──────────┬───────────┘
+                                    │
+                                    │ HTTP Request
+                                    │ POST /chat
+                                    ▼
+                    ┌──────────────────────────────┐
+                    │       FASTAPI SERVER         │
+                    │          Uvicorn             │
+                    │         ASGI Server          │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │       MIDDLEWARE LAYER       │
+                    │                              │
+                    │  1. CORS                     │
+                    │  2. Other middleware         │
+                    │  3. Request processing       │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │       MAIN APPLICATION       │
+                    │         app/main.py          │
+                    │                              │
+                    │  - FastAPI initialization    │
+                    │  - Router registration       │
+                    │  - Lifespan management       │
+                    │  - Exception handlers       │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │         ROUTER LAYER         │
+                    │       routes/chat.py         │
+                    │                              │
+                    │  - Match HTTP endpoint       │
+                    │  - Receive request           │
+                    │  - Coordinate services       │
+                    └──────────────┬───────────────┘
+                                   │
+                     ┌─────────────┴─────────────┐
+                     │                           │
+                     ▼                           ▼
+          ┌────────────────────┐     ┌─────────────────────┐
+          │   SCHEMA LAYER     │     │ DEPENDENCY LAYER    │
+          │                    │     │                     │
+          │ schemas/chat.py    │     │ dependencies/groq.py│
+          │                    │     │                     │
+          │ ChatRequest        │     │ get_groq_client()   │
+          │ ChatResponse       │     │                     │
+          │                    │     │ Retrieves shared    │
+          │ Input validation   │     │ Groq client         │
+          └─────────┬──────────┘     └──────────┬──────────┘
+                    │                           │
+                    └─────────────┬─────────────┘
+                                  │
+                                  ▼
+                    ┌──────────────────────────────┐
+                    │       SERVICE LAYER          │
+                    │                              │
+                    │   services/chat_service.py   │
+                    │                              │
+                    │   - Business logic           │
+                    │   - Process user request     │
+                    │   - Manage chat operations   │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │    EXTERNAL SERVICE LAYER    │
+                    │                              │
+                    │   services/groq_service.py   │
+                    │                              │
+                    │   - Build LLM request        │
+                    │   - Call Groq API            │
+                    │   - Handle retries           │
+                    │   - Handle provider errors   │
+                    │   - Extract AI response      │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │          GROQ API            │
+                    │                              │
+                    │      LLM Processing          │
+                    │                              │
+                    │   Model: gpt-oss-120b        │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │        AI RESPONSE           │
+                    │                              │
+                    │  Generated text returned    │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │      SERVICE LAYER           │
+                    │                              │
+                    │   chat_service.py            │
+                    │                              │
+                    │   Processes final result     │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │        ROUTE LAYER            │
+                    │                              │
+                    │   Returns ChatResponse       │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │       PYDANTIC RESPONSE      │
+                    │                              │
+                    │   Response validation        │
+                    │   JSON serialization         │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                    ┌──────────────────────────────┐
+                    │       HTTP RESPONSE          │
+                    │                              │
+                    │       Status: 200            │
+                    │       JSON response          │
+                    └──────────────┬───────────────┘
+                                   │
+                                   ▼
+                         ┌──────────────────┐
+                         │   USER / CLIENT  │
+                         │  Receives answer │
+                         └──────────────────┘
+```
+
+*This is a conceptual component flow. FastAPI resolves dependencies and validates request data before executing the endpoint; they are not necessarily sequential operations in the order drawn.*
+
+---
+
+# 2. Application startup and shutdown flow
+
+This happens separately from individual HTTP requests.
+
+We learned this through FastAPI Lifespan.
+
+```text
+              APPLICATION STARTS
+                       │
+                       ▼
+              app/main.py executes
+                       │
+                       ▼
+               LIFESPAN STARTUP
+                       │
+                       ▼
+              Read configuration
+                 from config.py
+                       │
+                       ▼
+              Validate environment
+                       │
+                       ▼
+              Create Groq client
+                       │
+                       ▼
+              Store client in
+                app.state
+                       │
+                       ▼
+              Register application
+                  components
+                       │
+                       ▼
+              APPLICATION RUNNING
+                       │
+                       ▼
+              Handles multiple
+                 HTTP requests
+                       │
+                       ▼
+              APPLICATION SHUTDOWN
+                       │
+                       ▼
+              LIFESPAN CLEANUP
+                       │
+                       ▼
+              Close Groq client
+                       │
+                       ▼
+                APPLICATION
+                   CLOSED
+```
+
+### Important concepts
+
+| Concept | Responsibility |
+|---|---|
+| Lifespan | Manages startup and shutdown |
+| `app.state` | Stores shared application resources |
+| `AsyncGroq` | Provides asynchronous Groq communication |
+| Dependency Injection | Provides the shared client to endpoints |
+
+---
+
+# 3. Error handling flowchart
+
+What happens when something goes wrong?
+
+```text
+                   USER REQUEST
+                        │
+                        ▼
+                   FASTAPI APP
+                        │
+                        ▼
+                   VALIDATION
+                        │
+                ┌───────┴────────┐
+                │                │
+              Valid            Invalid
+                │                │
+                ▼                ▼
+             ROUTE            HTTP 422
+                │
+                ▼
+             SERVICE
+                │
+                ▼
+             GROQ API
+                │
+          ┌─────┴──────────────┐
+          │                    │
+       SUCCESS                ERROR
+          │                    │
+          ▼                    ▼
+     AI RESPONSE         ERROR CLASSIFICATION
+                               │
+                ┌──────────────┼───────────────┐
+                │              │               │
+                ▼              ▼               ▼
+             TIMEOUT        RATE LIMIT       SERVER ERROR
+                │              │               │
+                ▼              ▼               ▼
+             RETRY?         RETRY?          RETRY?
+                │              │               │
+                └──────────────┼───────────────┘
+                               │
+                               ▼
+                     RETRY ATTEMPTS EXHAUSTED
+                               │
+                               ▼
+                       EXCEPTION HANDLING
+                               │
+                               ▼
+                      HTTP ERROR RESPONSE
+                               │
+                               ▼
+                            CLIENT
+```
+
+Remember our Part 7 and Part 8 lessons:
+
+| Error | Typical application response |
+|---|---|
+| Invalid input | 422 |
+| Resource not found | 404 |
+| Upstream timeout | 504 |
+| Temporary provider unavailability | 503 |
+| Unexpected internal error | 500 |
+
+The exact mapping depends on the application's error-handling policy.
+
+---
+
+# 4. Complete folder responsibility map
+
+This is the folder structure you should remember.
+
+```text
+fastapi/
+│
+├── app/
+│   │
+│   ├── main.py
+│   │     └── Application entry point
+│   │
+│   ├── config.py
+│   │     └── Centralized settings
+│   │
+│   ├── routes/
+│   │     └── chat.py
+│   │           └── HTTP endpoints
+│   │
+│   ├── schemas/
+│   │     └── chat.py
+│   │           └── Request/response validation
+│   │
+│   ├── services/
+│   │     ├── chat_service.py
+│   │     │      └── Chat business logic
+│   │     │
+│   │     └── groq_service.py
+│   │            └── Groq communication
+│   │
+│   ├── dependencies/
+│   │     └── groq.py
+│   │           └── Shared Groq client
+│   │
+│   ├── core/
+│   │     └── exceptions.py
+│   │           └── Custom exceptions
+│   │
+│   └── models/
+│         └── Database models
+│
+├── tests/
+│     └── Automated tests
+│
+├── .env
+├── .env.example
+├── .gitignore
+└── requirements.txt
+```
+
+---
+
+# 5. Where each FastAPI concept fits
+
+| What we learned | Where it belongs |
+|---|---|
+| HTTP methods | Routes |
+| Pydantic | Schemas |
+| Response models | Schemas + Routes |
+| Async/await | Routes + Services |
+| Groq integration | Services |
+| Function calling | Services |
+| Timeout handling | External service layer |
+| Retry logic | External service layer |
+| Exception handling | Core |
+| Environment variables | Config |
+| API key security | Config + deployment |
+| CORS | Main application middleware |
+| Lifespan | Main application |
+| Dependency Injection | Dependencies + Routes |
+| SQLAlchemy models | Models |
+| Automated tests | Tests |
+
+---
+
+# 6. One complete real-world example
+
+Imagine a user asks:
+
+**"Check my order SIVA1025."**
+
+This is how our future AI backend could process it:
+
+```text
+USER
+ |
+ | "Check my order SIVA1025"
+ |
+ ▼
+FASTAPI
+ |
+ ▼
+CHAT ROUTE
+ |
+ ▼
+REQUEST SCHEMA VALIDATION
+ |
+ ▼
+CHAT SERVICE
+ |
+ ├── Identify user intention
+ |
+ ├── Extract order ID
+ |
+ ├── Call order service
+ |       |
+ |       ▼
+ |    DATABASE
+ |       |
+ |       ▼
+ |    Order details
+ |
+ ├── Prepare response
+ |
+ ▼
+RESPONSE SCHEMA
+ |
+ ▼
+JSON RESPONSE
+ |
+ ▼
+USER
+```
+
+Notice something important:
+
+**The route doesn't need to know how the database works. The chat service doesn't need to know how HTTP requests are handled.**
+
+Every component has a responsibility.
+
+This is the foundation of scalable backend engineering.
+
+---
+
+# 7. Part 10 — Final mental model
+
+Remember these seven rules:
+
+1. **Main** starts and configures the application.
+2. **Routes** receive HTTP requests.
+3. **Schemas** validate data.
+4. **Services** execute business logic.
+5. **Dependencies** provide reusable resources.
+6. **Core** manages shared application infrastructure.
+7. **Models** represent database structures.
+
+And the complete request flow:
+
+**Client → FastAPI → Middleware → Route → Validation/Dependencies → Service → External API/Database → Service → Response → Client.**
+
+---
+
+### Part 10 is now complete.
+
+Keep this flowchart as your architecture reference. Before moving to Part 11, make sure you can explain this flow without looking at the diagram.
+
+**Next, we'll begin Part 11: Testing FastAPI Applications.**

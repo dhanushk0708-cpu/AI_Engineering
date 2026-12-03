@@ -1,0 +1,105 @@
+<!-- What is separation of concerns?
+It means each part of your application should have a clearly defined responsibility.
+
+For example:
+Component	Responsibility
+Routes	Receive HTTP requests
+Schemas	Validate request and response data
+Services	Execute business logic
+Models	Represent database tables
+Core	Handle application-level configuration and security
+Dependencies	Provide reusable dependencies -->
+
+fastapi_project/
+│
+├── app/
+│   │
+│   ├── main.py
+│   │
+│   ├── config.py
+│   │
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   └── chat.py
+│   │
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   └── chat.py
+│   │
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── groq_service.py
+│   │   └── order_service.py
+│   │
+│   ├── models/
+│   │   └── __init__.py
+│   │
+│   ├── core/
+│   │   ├── __init__.py
+│   │   └── exceptions.py
+│   │
+│   └── dependencies/
+│       └── __init__.py
+│
+├── tests/
+│
+├── .env
+├── .env.example
+├── .gitignore
+└── requirements.txt
+
+A. main.py — Application entry point
+Its responsibility is to create the FastAPI application and connect its components.
+
+Example:
+from fastapi import FastAPIapp = FastAPI(title="AI Application")@app.get("/")async def home():    return {"message": "Application running"}
+
+
+In our final architecture, main.py will also register routers and application-level middleware.
+
+It should not contain all business logic.
+B. routes/ — API endpoints
+Routes handle incoming HTTP requests.
+
+Example: routes/chat.py
+from fastapi import APIRouterrouter = APIRouter()@router.post("/chat")async def chat():    return {"message": "Chat endpoint"}
+
+
+Its responsibility is to receive the request and coordinate the required service.
+C. schemas/ — Data validation
+Schemas define what data the API accepts and returns.
+
+Example: schemas/chat.py
+from pydantic import BaseModel, Fieldclass ChatRequest(BaseModel):    message: str = Field(min_length=1, max_length=2000)class ChatResponse(BaseModel):    response: str
+
+
+This keeps request and response validation separate from API logic.
+D. services/ — Business logic
+This is one of the most important folders.
+
+For example, services/groq_service.py will handle communication with Groq.
+
+services/order_service.py will handle order-related business logic.
+
+The route doesn't need to know all the internal implementation details.
+E. models/ — Database models
+When we connect PostgreSQL or MySQL, this folder will contain database table representations.
+
+For example:
+class User:    pass
+
+
+This is only an illustration, not a complete SQLAlchemy model.
+F. core/ — Application-level functionality
+This can contain:
+- Exception handlers.
+- Security utilities.
+- Logging configuration.
+- Other shared application infrastructure.
+G. dependencies/ — Reusable dependencies
+FastAPI dependencies provide reusable objects and functionality.
+
+Examples:
+- Database sessions.
+- Authenticated user information.
+- Shared service instances

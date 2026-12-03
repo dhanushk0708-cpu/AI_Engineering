@@ -1,0 +1,11 @@
+| Concept | Simple meaning |
+|---|---|
+| Synchronous | Execute one operation and wait for it to finish |
+| Asynchronous | Suspend waiting operations so other tasks can progress |
+| Concurrency | Manage multiple tasks with overlapping progress |
+| Parallelism | Execute multiple tasks at the same time |
+| Process | A running program |
+| Thread | An execution path inside a process |
+| Event loop | Coordinates asynchronous tasks |
+| `async` | Defines a coroutine function |
+| `await` | Suspends a coroutine until an awaitable operation progresses/completes |
